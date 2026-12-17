@@ -1,0 +1,4 @@
+[build]
+  base = "MusicBox/yearwrecked"
+  command = "npm run build"
+  publish = ".next"
