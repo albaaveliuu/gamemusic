@@ -1,0 +1,59 @@
+:root {
+  color-scheme: light;
+  --paper: #f4f1e6;
+  --ink: #201f2a;
+  --muted: #575460;
+  --acid: #e5fc51;
+  --rule: #b6b1a6;
+  font-family: "Trebuchet MS", Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid #ad4461; outline-offset: 4px; }
+.shell { width: min(1320px, 92%); margin: auto; }
+.masthead, .footer, .quiz-top, figcaption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.masthead { min-height: 78px; border-bottom: 1px solid var(--ink); }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-weight: 900; font-size: 1.3rem; letter-spacing: -.05em; }
+.record { display: inline-block; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: radial-gradient(circle, var(--paper) 12%, var(--ink) 14% 30%, var(--paper) 32% 36%, var(--ink) 39% 49%, var(--paper) 52% 55%, var(--ink) 58%); }
+.label { font: 700 .73rem/1.4 "Courier New", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.hero { display: grid; grid-template-columns: .94fr 1.06fr; align-items: center; gap: clamp(1.5rem, 4vw, 4.5rem); padding: clamp(3rem, 7vw, 7rem) 0; }
+.edition { display: inline-block; border-bottom: 2px solid; padding-bottom: .55rem; margin: 0 0 1.8rem; }
+h1 { font-size: clamp(3rem, 7vw, 7.5rem); line-height: .9; font-weight: 900; letter-spacing: -.09em; margin: 0; }
+h1 em { display: inline-block; font: italic 400 .78em/.97 Georgia, serif; letter-spacing: -.08em; margin-top: .12em; }
+.description { color: var(--muted); max-width: 33ch; font-size: 1.12rem; line-height: 1.5; margin: 1.7rem 0; }
+.action { display: inline-flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 3.2rem; padding: .63rem 1rem; border: 1px solid var(--ink); background: var(--acid); color: var(--ink); font-weight: 800; text-decoration: none; box-shadow: 4px 4px var(--ink); cursor: pointer; transition: transform .18s, box-shadow .18s; }
+.action:hover { transform: translate(2px, 2px); box-shadow: 2px 2px var(--ink); }
+.action span { font-size: 1.3rem; }
+.cover { margin: 0; padding: .65rem; border: 1px solid var(--ink); background: #fffcf4; box-shadow: 9px 9px var(--ink); }
+.cover-art { position: relative; aspect-ratio: 1.16; background: #16383d; }
+.cover-art img { object-fit: cover; }
+.sticker { position: absolute; right: 6%; bottom: 7%; display: grid; place-content: center; text-align: center; width: clamp(5.4rem, 10vw, 8rem); aspect-ratio: 1; background: var(--acid); border: 2px solid var(--ink); border-radius: 50%; font: 900 clamp(.9rem, 1.7vw, 1.3rem)/1 "Courier New", monospace; transform: rotate(11deg); }
+figcaption { padding: .8rem .15rem .1rem; }
+.quiz { background: var(--ink); color: var(--paper); padding: clamp(1.25rem, 5vw, 4.5rem); scroll-margin-top: 1rem; }
+.quiz-top { padding-bottom: 1rem; border-bottom: 1px solid #8d8898; color: var(--acid); }
+h2 { margin: 1.5rem 0; font: 400 clamp(2.2rem, 6vw, 5rem)/1 Georgia, serif; letter-spacing: -.06em; }
+.track { display: grid; gap: .35rem; font-size: 1.1rem; margin-bottom: 1.35rem; }
+.track span { color: #cec9ce; }
+.choices { display: grid; grid-template-columns: repeat(4, minmax(0, 8rem)); gap: .55rem; }
+.choices button { color: var(--paper); background: transparent; border: 1px solid #a8a1b0; min-height: 3rem; font-weight: 800; cursor: pointer; }
+.choices button:not([aria-disabled="true"]):hover, .choices button[data-result="correct"] { background: var(--acid); color: var(--ink); }
+.choices button[data-result="wrong"] { background: #f3abb8; color: var(--ink); }
+.choices button[aria-disabled="true"] { cursor: default; }
+.feedback { min-height: 1.3rem; margin: 1.25rem 0; }
+.quiz .action { box-shadow: 3px 3px #aaa65b; }
+.footer { margin: 2.5rem 0 0; padding: 1.35rem 0; border-top: 1px solid var(--rule); }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; gap: 2.75rem; }
+  h1 { font-size: clamp(3rem, 12vw, 6.5rem); }
+  .cover-art { aspect-ratio: 1.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action { transition: none; }
+}
